@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор Mac mini</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e3e1dc;--good:#1f7a4d;--goodbg:#e6f4ec;--bad:#b3261e;--badbg:#fbe9e7;--mid:#8a5a00;--midbg:#fdf3dc;--acc:#2f5bd3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:34px 0 10px}.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+input[type=range]{width:100%}select,input[type=number]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.val{font-weight:600;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.kpi{border-radius:12px;padding:14px 16px;background:#f2f1ee}.kpi b{display:block;font-size:24px;margin-top:2px}.kpi span{font-size:13px;color:var(--mute)}
+.kpi.good{background:var(--goodbg)}.kpi.good b{color:var(--good)}.kpi.bad{background:var(--badbg)}.kpi.bad b{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}th{font-size:12px;color:var(--mute);font-weight:600;background:#faf9f7}
+td.g{background:var(--goodbg);color:var(--good);font-weight:600}td.r{background:var(--badbg);color:var(--bad)}td.m{background:var(--midbg);color:var(--mid)}
+.bar{height:10px;border-radius:5px;background:var(--acc);display:inline-block;vertical-align:middle}
+.note{font-size:13px;color:var(--mute)}.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#eef1fb;color:var(--acc);margin-left:6px}
+.scroll{overflow-x:auto}
+.grid{align-items:end}input[type=range]{height:32px;margin:0}.seg{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}.seg button{font:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:600px){.wrap{padding:18px 12px 40px}.card{padding:14px}.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:19px}th,td{padding:7px 6px;font-size:13px}h1{font-size:22px}}
+</style></head><body><div class="wrap">
+<h1>Mac mini: сколько вложить и сколько остаётся</h1>
+<p class="sub">Расчёт на 08.12.2026, всё в рублях. Двигай ползунки, цифры пересчитаются сами. Цены предварительные.</p>
+<div class="card">
+<div class="seg"><button id="bM" type="button">Аренда помесячно</button><button id="bY" type="button">Аренда при оплате за год</button></div>
+<div class="grid">
+ <div><label for="C">Цена Мака 16 ГБ: <span class="val" id="vC"></span></label><input type="range" id="C" min="35000" max="90000" step="1000" value="55000"></div>
+ <div><label for="C2">Цена Мака 24 ГБ: <span class="val" id="vC2"></span></label><input type="range" id="C2" min="35000" max="130000" step="1000" value="55000"></div>
+ <div><label for="N">Маков на 16 ГБ: <span class="val" id="vN"></span></label><input type="range" id="N" min="0" max="60" step="1" value="45"></div>
+ <div><label for="N2">Маков на 24 ГБ: <span class="val" id="vN2"></span></label><input type="range" id="N2" min="0" max="20" step="1" value="5"></div>
+ <div><label for="P">Аренда 16 ГБ в месяц: <span class="val" id="vP"></span></label><input type="range" id="P" min="7000" max="20000" step="250" value="15000"></div>
+ <div><label for="P2">Аренда 24 ГБ в месяц: <span class="val" id="vP2"></span></label><input type="range" id="P2" min="10000" max="30000" step="500" value="20000"></div>
+ <div><label for="L">Сдано Маков: <span class="val" id="vL"></span></label><input type="range" id="L" min="20" max="100" step="5" value="100"></div>
+ <div><label for="F">Квартира в месяц: <span class="val" id="vF"></span></label><input type="range" id="F" min="20000" max="80000" step="1000" value="42000"></div>
+ <div><label for="S">Человек на месте в месяц: <span class="val" id="vS"></span></label><input type="range" id="S" min="0" max="800" step="50" value="400"></div>
+</div>
+<div class="kpis">
+ <div class="kpi" id="kCap"><span>Вложить сразу</span><b></b></div>
+ <div class="kpi" id="kPr"><span>На руки в месяц</span><b></b></div>
+ <div class="kpi" id="kPb"><span>Вложения вернутся через</span><b></b></div>
+ <div class="kpi" id="kOp"><span>Расходы в месяц (без WATA и налога)</span><b></b></div>
+ <div class="kpi" id="kBe"><span>В ноль, если сдано Маков на 16 ГБ</span><b></b></div>
+</div></div>
+
+<h2>Если Маки выйдут дешевле или дороже</h2>
+<div class="card scroll"><table id="tPrice"></table>
+<p class="note">Меняется цена Мака на 16 ГБ, остальное как на ползунках. В ячейках срок окупаемости.</p></div>
+
+<h2>Из чего складывается</h2>
+<div class="card scroll"><table id="tBreak"></table></div>
+
+<h2>Что сдают похожие сервисы (цены в рублях за месяц)</h2>
+<div class="card scroll"><table>
+<tr><th>Сервис</th><th>Где стоят Маки</th><th>Базовый M4 16/256</th><th>Средний (24–32 ГБ)</th><th>Мощный M4 Pro</th></tr>
+<tr><td>rentamac.ru</td><td>не сказано</td><td>9 450 ₽</td><td>—</td><td>—</td></tr>
+<tr><td>Selectel</td><td>Россия</td><td>M1 16/256 — от 13 200 ₽</td><td>M2 Pro 32 ГБ / 1 ТБ — цену сайт не показал</td><td>48 ГБ / 2 ТБ — ~21 000 ₽ <span class="tag">ноябрь 2025</span></td></tr>
+<tr><td>Rentamac</td><td>Кипр</td><td>9 860 ₽ ($119); M6 — 10 680 ₽</td><td>—</td><td>—</td></tr>
+<tr><td>RunMini</td><td>Гонконг, Сингапур и др.</td><td>9 030 ₽ ($109)</td><td>17 310 ₽ ($209)</td><td>—</td></tr>
+<tr><td>MacinCloud</td><td>США, Азия</td><td>~10 350 ₽ <span class="tag">со слов конкурента</span></td><td>—</td><td>—</td></tr>
+<tr><td>MacStadium</td><td>США, Европа</td><td>12 340 ₽</td><td>24/512 — 20 620 ₽</td><td>48 ГБ / 1 ТБ — 28 900 ₽</td></tr>
+<tr><td>Scaleway</td><td>Франция</td><td>13 330 ₽</td><td>32 ГБ / 1 ТБ — 17 800 ₽</td><td>64 ГБ / 2 ТБ — 29 970 ₽</td></tr>
+<tr><td>MyRemoteMac</td><td>Франция</td><td>7 040 ₽; M6 — 12 340 ₽</td><td>M4 Pro 24/512 — 18 970 ₽</td><td>48 ГБ / 1 ТБ — 24 760 ₽</td></tr>
+<tr><td>Самый дешёвый в Азии (ZoneMac)</td><td>Сингапур, Токио</td><td>~8 230 ₽</td><td>—</td><td>64 ГБ / 2 ТБ — ~24 750 ₽</td></tr>
+</table>
+<p class="note">Пересчёт по курсу 1 $ = 82,82 ₽, 1 € ≈ 89,4 ₽. Иностранцы указывают цены без НДС. Главный тариф у всех — M4 16/256 за 7–13 тыс. ₽; средний — 17–21 тыс. ₽; мощный M4 Pro — 21–30 тыс. ₽. В Азии предложений мало (15 тарифов у 11 компаний на 06.12) и они дороже Европы.</p></div>
+
+<h2>Откуда цифры</h2>
+<div class="card"><ul class="note" style="margin:0;padding-left:18px">
+<li><b>55 000 ₽ за Мак</b>: 45 самых дешёвых объявлений M4 в Гонконге и на Филиппинах 08.12 дают в среднем 54,4 тыс. ₽ до торга. Это объявления, не сделки.</li>
+<li><b>Мак на 24 ГБ</b> по объявлениям дороже: б/у M4 24/512 стоит 84,5 тыс. ₽ (одно объявление), новый M6 24/512 около 119 тыс. ₽. По умолчанию стоит 55 000, как у остальных.</li>
+<li><b>Обвязка</b>: коммутаторы, роутер, ИБП, полки, кондиционер, заглушки HDMI. На 50 Маков 185 тыс. ₽, большей частью оценка.</li>
+<li><b>Квартира</b> ₱42 000 в месяц, на въезд два залога и первый месяц. <b>Свет</b> ₱15,55 за кВт·ч.</li>
+<li><b>Интернет</b>: бизнес-линия и запасная домашняя; до 10 Маков две домашние линии. <b>Ремонт</b> 300 ₽ на Мак в месяц.</li>
+<li><b>WATA 10% и налог 6%</b> со всей выручки. Реклама и дорога за Маками не входят.</li>
+<li>Курс: 1 $ = 83,80 ₽, ₱1 = 1,3055 ₽. У других сервисов в таблице курс 06.12, 82,82 ₽.</li>
+</ul></div>
+</div>
+<script>
+const USD=83.8,PHP=1.3055,ids=['C','C2','N','N2','P','P2','L','F','S'];
+const $=id=>document.getElementById(id),f=n=>Math.round(n).toLocaleString('ru-RU'),fm=n=>(n/1e6).toFixed(2).replace('.',',')+' млн ₽',mo=x=>x?x.toFixed(1).replace('.',',')+' мес.':'не вернутся';
+function calc(v){
+ const n=v.N+v.N2,mac=v.C*v.N+v.C2*v.N2,kit=(52000+1796.16*n)*PHP,dep=v.F*PHP*3,capex=mac+kit+dep;
+ const flat=v.F*PHP,power=(4843+(14.6*15.55+120)*n)*PHP,net=n<=10?5300*PHP+20*USD:23699*PHP,staff=v.S*USD,repair=300*n,soft=30*USD;
+ const opex=flat+power+net+staff+repair+soft,rev=(v.P*v.N+v.P2*v.N2)*v.L/100,fees=rev*.16,profit=rev-fees-opex;
+ return{n,mac,kit,dep,capex,flat,power,net,staff,repair,soft,opex,rev,fees,profit,pb:profit>0?capex/profit:null,be:Math.ceil(opex/(v.P*.84))};
+}
+function draw(){
+ const v={};ids.forEach(i=>v[i]=+$(i).value);const r=calc(v);
+ ['C','C2','P','P2'].forEach(i=>$('v'+i).textContent=f(v[i])+' ₽');$('vN').textContent=v.N;$('vN2').textContent=v.N2;
+ $('vL').textContent=v.L+'% ('+Math.round(r.n*v.L/100)+' из '+r.n+')';$('vF').textContent=f(v.F*PHP)+' ₽ (₱'+f(v.F)+')';$('vS').textContent=f(v.S*USD)+' ₽ ($'+v.S+')';
+ $('bM').className=v.P==15000&&v.P2==20000?'on':'';$('bY').className=v.P==12000&&v.P2==16000?'on':'';
+ const k=(id,t,c)=>{$(id).querySelector('b').textContent=t;$(id).className='kpi '+(c||'')};
+ k('kCap',fm(r.capex));k('kPr',f(r.profit)+' ₽',r.profit>0?'good':'bad');k('kPb',mo(r.pb),r.pb?(r.pb<=18?'good':''):'bad');k('kOp',f(r.opex)+' ₽');k('kBe',r.be<=r.n?r.be+' из '+r.n:'больше '+r.n);
+ const Ls=[100,80,60];
+ $('tPrice').innerHTML='<tr><th>Цена Мака</th><th>Вложить</th>'+Ls.map(l=>'<th>Сдано '+l+'%</th>').join('')+'</tr>'+[45000,50000,55000,60000,65000].map(c=>'<tr><td>'+f(c)+' ₽</td><td>'+fm(calc({...v,C:c}).capex)+'</td>'+Ls.map(l=>{const q=calc({...v,C:c,L:l});return'<td class="'+(q.pb?(q.pb<=18?'g':'m'):'r')+'">'+mo(q.pb)+'</td>'}).join('')+'</tr>').join('')+'<tr><td><b>На руки в месяц</b></td><td></td>'+Ls.map(l=>'<td><b>'+f(calc({...v,L:l}).profit)+' ₽</b></td>').join('')+'</tr>';
+ const rows=[['Маки',r.mac,1],['Обвязка',r.kit,1],['Въезд в квартиру',r.dep,1],['Квартира',r.flat],['Свет и кондиционер',r.power],['Интернет',r.net],['Человек на месте',r.staff],['Запас на ремонт',r.repair],['Сервисы',r.soft],['WATA 10% и налог 6%',r.fees]];
+ $('tBreak').innerHTML='<tr><th>Статья</th><th>Разово, ₽</th><th>В месяц, ₽</th></tr>'+rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+(x[2]?f(x[1]):'')+'</td><td>'+(x[2]?'':f(x[1]))+'</td></tr>').join('')+'<tr><td><b>Всего</b></td><td><b>'+f(r.capex)+'</b></td><td><b>'+f(r.opex+r.fees)+'</b></td></tr><tr><td><b>Выручка</b></td><td></td><td><b>'+f(r.rev)+'</b></td></tr>';
+}
+ids.forEach(i=>$(i).addEventListener('input',draw));
+const rent=(a,b)=>{$('P').value=a;$('P2').value=b;draw()};
+$('bM').addEventListener('click',()=>rent(15000,20000));$('bY').addEventListener('click',()=>rent(12000,16000));draw();
+</script></body></html>
